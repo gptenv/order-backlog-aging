@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "through_day": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "holidays": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100000
+      }
+    },
+    "through_ages": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100000
+      }
+    },
+    "orders": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "placed_day": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "ordered_units": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000
+          },
+          "shipped_units": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "canceled_units": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "id",
+          "placed_day",
+          "ordered_units",
+          "shipped_units",
+          "canceled_units"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "through_day",
+    "holidays",
+    "through_ages",
+    "orders"
+  ],
+  "additionalProperties": false
+}

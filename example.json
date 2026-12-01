@@ -1,0 +1,67 @@
+{
+  "request": {
+    "through_day": 8,
+    "holidays": [
+      7
+    ],
+    "through_ages": [
+      1,
+      2
+    ],
+    "orders": [
+      {
+        "id": "a",
+        "placed_day": 4,
+        "ordered_units": 9,
+        "shipped_units": 5,
+        "canceled_units": 1
+      },
+      {
+        "id": "b",
+        "placed_day": 0,
+        "ordered_units": 4,
+        "shipped_units": 0,
+        "canceled_units": 0
+      },
+      {
+        "id": "c",
+        "placed_day": 7,
+        "ordered_units": 1,
+        "shipped_units": 1,
+        "canceled_units": 0
+      }
+    ]
+  },
+  "result": {
+    "open_units": 7,
+    "buckets": [
+      {
+        "through_age": 1,
+        "orders": 1,
+        "units": 3
+      },
+      {
+        "through_age": 2,
+        "orders": 0,
+        "units": 0
+      },
+      {
+        "through_age": null,
+        "orders": 1,
+        "units": 4
+      }
+    ],
+    "open_orders": [
+      {
+        "id": "b",
+        "age_business_days": 5,
+        "open_units": 4
+      },
+      {
+        "id": "a",
+        "age_business_days": 1,
+        "open_units": 3
+      }
+    ]
+  }
+}
